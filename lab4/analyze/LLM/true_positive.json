@@ -1,0 +1,42 @@
+{
+  "1": {
+    "CWE": "CWE-682",
+    "name": "forceRefundOverRefund",
+    "File": "campus_eats/services/aftersale_service.py",
+    "Line": "113",
+    "At": "refund_fen = payment.amount_fen if payment else 0",
+    "note": "管理员强制退款时按整单实付退款，未扣除已部分退款的金额；部分退款后再强制退款会因累计退款超过实付而抛 ValidationError。"
+  },
+  "2": {
+    "CWE": "CWE-682",
+    "name": "dispatchCancelOverRefund",
+    "File": "campus_eats/services/dispatch_service.py",
+    "Line": "122",
+    "At": "refund_fen=order.pay_amount_fen, operator=operator",
+    "note": "配送异常管理员取消同样按整单实付退款，部分退款后必抛错，订单卡在配送异常。"
+  },
+  "3": {
+    "CWE": "CWE-682",
+    "name": "stockDateMismatchAcrossMidnight",
+    "File": "campus_eats/services/payment_service.py",
+    "Line": "193",
+    "At": "today = self._ctx.clock.now().date()  # _confirm_stock；order_service.py:487 的 _release_order_stock 同样",
+    "note": "库存按「菜品+日期」分行，预占发生在下单日；跨午夜后支付确认/超时释放却去操作次日的新行，条件不满足被静默跳过，预占永久残留。"
+  },
+  "4": {
+    "CWE": "CWE-703",
+    "name": "refundBeforeStateCheck",
+    "File": "campus_eats/services/aftersale_service.py",
+    "Line": "89",
+    "At": "self._payments.settle_refund(refund, agree, merchant, reason)\\nif agree: self._orders.cancel(...)",
+    "note": "handle_cancel_apply 先把钱退给顾客再取消订单；若期间商家已出餐（待配送），cancel 会因非法迁移抛错，结果钱已退、订单仍在待配送可继续配送。settle_as_admin 也有同类问题（127 行仅在制作中才取消）。"
+  },
+  "5": {
+    "CWE": "CWE-20",
+    "name": "rejectWithoutStateCheck",
+    "File": "campus_eats/services/order_service.py",
+    "Line": "252",
+    "At": "def reject(self, merchant, order_id, reason): ... self._refund_cancel(...)",
+    "note": "商家拒单没有校验订单状态：对未支付订单拒单时退款为 0 且 release_stock=False，预占库存永不释放；对制作中订单拒单可绕过商家同意取消流程。"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "import-outside-toplevel",
+    "File": "campus_eats/ui/theme.py",
+    "Line": "79",
+    "At": "from campus_eats.models.money import fen_to_yuan",
+    "note": "真实问题：在函数体内做 import，虽然当前可运行，但会掩盖模块依赖、影响 import 耗时与循环导入判断。"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "duplicate-code",
+    "File": "campus_eats/ui/__init__.py",
+    "Line": "1",
+    "At": "Similar lines in 2 files: customer_view.py[66:76] == merchant_view.py[63:73]（顶栏退出按钮 + 登出处理）",
+    "note": "真实问题：顾客端与商家端的顶栏布局代码重复，改一处容易漏另一处，属于可维护性缺陷。"
+  }
+}

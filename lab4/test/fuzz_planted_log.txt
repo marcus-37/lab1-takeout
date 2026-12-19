@@ -1,0 +1,8 @@
+﻿hypothesis 6.168.5
+PASS test_yuan_to_fen
+FAIL test_search ExceptionGroup Hypothesis found 2 distinct failures. (2 sub-exceptions)
+    ValueError the query contains a null character
+    OperationalError unrecognized token: "' ORDER BY sales_count DESC"
+PASS probe_preview
+CRASH probe_planted_divzero ZeroDivisionError integer division or modulo by zero
+CRASH probe_planted_none AttributeError 'NoneType' object has no attribute 'online'

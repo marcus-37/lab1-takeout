@@ -1,0 +1,34 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions",
+    "File": "campus_eats/repositories/catalog.py",
+    "Line": "121",
+    "At": "f\"SELECT * FROM dish WHERE shop_id IN ({marks}) AND status=? AND name LIKE ?\"",
+    "note": "误报：f-string 只插入了按参数个数生成的占位符 marks（如 \"?,?,?\"），用户输入 keyword 通过参数化查询传入，不构成注入。"
+  },
+  "2": {
+    "CWE": "CWE-259",
+    "name": "hardcoded_password_string",
+    "File": "campus_eats/seed.py",
+    "Line": "17",
+    "At": "DEMO_PASSWORD = \"123456\"",
+    "note": "误报：这是初始化演示数据的统一口令，README 已写明，不涉及生产凭据。"
+  },
+  "3": {
+    "CWE": "CWE-703",
+    "name": "assert_used",
+    "File": "campus_eats/repositories/accounts.py",
+    "Line": "46",
+    "At": "assert account.created_at is not None, \"created_at 必须由服务层按服务端时钟设置\"",
+    "note": "误报：内部不变量断言，用于拦截编程错误；原型未以 -O 运行，不属于安全缺陷。"
+  },
+  "4": {
+    "CWE": "CWE-703",
+    "name": "assert_used",
+    "File": "campus_eats/repositories/orders.py",
+    "Line": "39",
+    "At": "assert order.created_at is not None, \"created_at 必须由服务层设置\"",
+    "note": "误报：同 accounts.py:46，内部不变量断言。"
+  }
+}
