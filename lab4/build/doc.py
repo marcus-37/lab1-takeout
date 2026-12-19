@@ -85,6 +85,11 @@ for p in range(1, doc.page_count):
     w = page.rect.width
     page.insert_text((w / 2 - 4, page.rect.height - 26), txt,
                      fontname='helv', fontsize=9, color=(0.25, 0.25, 0.25))
-doc.save(TARGET, garbage=3, deflate=True)
+doc.save(TARGET + '.new', garbage=3, deflate=True)
 doc.close()
+try:
+    os.replace(TARGET + '.new', TARGET)
+except PermissionError:
+    print('TARGET is locked by another program; new PDF kept at', TARGET + '.new')
+    raise SystemExit(3)
 print('saved', TARGET, round(os.path.getsize(TARGET) / 1024 / 1024, 2), 'MB')

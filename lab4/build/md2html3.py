@@ -104,6 +104,18 @@ while idx < len(src):
     if not s:
         close_list(); idx += 1; continue
 
+    if s.startswith('```'):
+        close_list()
+        lang = s[3:].strip()
+        code_lines = []
+        idx += 1
+        while idx < len(src) and not src[idx].strip().startswith('```'):
+            code_lines.append(src[idx].rstrip())
+            idx += 1
+        idx += 1  # 跳过结束的 ```
+        out.append('<pre class="code"><code>%s</code></pre>' % esc('\n'.join(code_lines)))
+        continue
+
     m = re.match(r'^(##|###|####)\s+(.*)$', s)
     if m:
         close_list()
@@ -251,6 +263,10 @@ figcaption { font-size: 9pt; color: #4E5969; margin-top: 4pt; }
 img.cimg { width: 100%; display: block; }
 td img.cimg { width: 88%; margin: 0 auto; }
 td:has(img) { padding: 4pt; }
+pre.code { background: #F6F8FA; border: 1px solid #E1E4E8; border-radius: 4pt; padding: 7pt 9pt; margin: 6pt 0 10pt;
+  font-family: Consolas, "Courier New", monospace; font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap;
+  word-break: break-all; break-inside: avoid; }
+pre.code code { font-family: inherit; font-size: inherit; }
 '''
 
 html = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>'
