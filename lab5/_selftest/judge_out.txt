@@ -1,0 +1,28 @@
+﻿实验五 · 离线公开评测  common-v1+061be47f66fb9a393354
+
+等待 127.0.0.1:8080 就绪，最多 60 秒…
+
+识别项目：外卖点餐与配送 / food
+
+PASS    SET  空库初始化与首次登录  
+
+PASS    P0   管理员错密与复登  
+
+PASS    P1   创建账号与登录  
+
+PASS    P2   查看账号与授权  
+
+PASS    P3   新增与查询记录  
+
+PASS    P4   修改与删除记录  
+
+准备 P5 同卷重建…
+
+请删除并重建本次测试容器，复用原卷、初始化令牌和端口。
+
+[driver] restarted server, sent YES
+重建完成后输入 YES 继续 P5，直接回车跳过：PASS    P5   同卷重建与读回  
+
+公开样例通过 6/6，报告已保存至 D:\codes\wry\lab1-takeout\lab5\_selftest\report.html
+
+[driver] judge exit code 0 restarted True

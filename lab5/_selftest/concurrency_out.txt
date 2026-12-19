@@ -1,0 +1,4 @@
+﻿bootstrap race: 1 x201, 7 x409 -> PASS
+register race: 1 x201, 9 x409 -> PASS
+item race: 30 ids, unique 30 -> PASS
+logout race: [204, 401, 401, 401, 401] -> PASS

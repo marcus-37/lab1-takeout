@@ -1,0 +1,1 @@
+﻿# 本服务只使用 Python 标准库（http.server、sqlite3、json、hashlib 等），无第三方依赖。

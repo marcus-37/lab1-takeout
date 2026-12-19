@@ -1,0 +1,24 @@
+﻿PASS  GET /v1/ready（初始化前） 200 {"ready": true, "contract": "common-v1", "project": "food", "initialized": false}
+PASS  创建初始管理员 201 {"id": "u0001", "username": "course_admin", "displayName": "课程业务管理员", "role": "admin", "status": "active"}
+PASS  GET /v1/ready（初始化后） 200 {"ready": true, "contract": "common-v1", "project": "food", "initialized": true}
+PASS  管理员登录 200 {"accessToken": "***", "tokenType": "Bearer", "user": {"id": "u0001", "username": "course_admin", "displayName": "课程业务管理员", "role": "admin", "status": "active"}
+PASS  查询当前身份（/v1/me） 200 {"id": "u0001", "username": "course_admin", "displayName": "课程业务管理员", "role": "admin", "status": "active"}
+PASS  核对三次返回的账号信息 200 {"bootstrap": {"id": "u0001", "username": "course_admin", "displayName": "课程业务管理员", "role": "admin", "status": "active"}, "login.user": {"id": "u0001", "usernam
+PASS  注册普通账号 201 {"id": "u0002", "username": "lab_member", "displayName": "lab_member", "role": "customer", "status": "active"}
+PASS  重复注册 409 {"code": "USERNAME_TAKEN", "message": "username already taken"}
+PASS  注册时自报 role=admin 422 {"code": "INVALID_REQUEST", "message": "unknown field: role"}
+PASS  普通账号登录 200 {"accessToken": "***", "tokenType": "Bearer", "user": {"id": "u0002", "username": "lab_member", "displayName": "lab_member", "role": "customer", "status": "acti
+PASS  普通账号读账号列表 403 {"code": "FORBIDDEN", "message": "admin role required"}
+PASS  未带令牌读账号列表 401 {"code": "UNAUTHENTICATED", "message": "missing bearer token"}
+PASS  管理员读账号列表 200 {"items": [{"id": "u0001", "username": "course_admin", "displayName": "课程业务管理员", "role": "admin", "status": "active"}, {"id": "u0002", "username": "lab_member",
+PASS  管理员新增 990 分菜品 201 {"id": "I0001"}
+PASS  管理员新增 350 分菜品 201 {"id": "I0002"}
+PASS  普通账号尝试修改金额 403 {"code": "FORBIDDEN", "message": "admin role required"}
+PASS  被拒后原值不变 200 {"id": "I0001", "value": 990}
+PASS  管理员修改为 1200 200 {"id": "I0001", "value": 1200}
+PASS  管理员删除第二条 204 null
+PASS  查询已删除记录 404 {"code": "NOT_FOUND", "message": "item not found"}
+PASS  列表只剩第一条且金额 1200 200 {"items": [{"id": "I0001", "value": 1200}]}
+PASS  已初始化后重复 bootstrap 409 {"code": "ALREADY_INITIALIZED", "message": "service already initialized"}
+合计 22/22 通过
+report -> D:\codes\wry\lab1-takeout\lab5\_selftest\demo.html

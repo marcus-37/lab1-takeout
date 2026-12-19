@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.dotnet
+.env
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+data/
+tests/

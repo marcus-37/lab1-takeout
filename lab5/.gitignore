@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+pass1.pdf
+pass2.pdf
+report.html
+*.zip
+_selftest/*data/
+_selftest/data/
+_selftest/token.txt
+_selftest/pid.txt
+_selftest/*_full.png
+build/v*.png
+build/pagemap.json

@@ -1,0 +1,67 @@
+﻿PASS 01 GET /v1/ready（空库） | 期望 200 initialized=false 实际 200 {'ready': True, 'contract': 'common-v1', 'project': 'food', 'initialized': False}
+PASS 02 POST /v1/bootstrap 缺少令牌 | 期望 401 实际 401 
+PASS 03 POST /v1/bootstrap 错误令牌 | 期望 401 + WWW-Authenticate: Bearer 实际 401 
+PASS 04 空库时注册普通账号 | 期望 409 NOT_INITIALIZED 实际 409 
+PASS 05 POST /v1/bootstrap 缺字段 | 期望 422 INVALID_REQUEST 实际 422 
+PASS 06 POST /v1/bootstrap 正确令牌 | 期望 201 admin / 课程业务管理员 实际 201 {'id': 'u0001', 'username': 'course_admin', 'displayName': '课程业务管理员', 'role': 'admin', 'status': 'active'}
+PASS 07 GET /v1/ready（初始化后） | 期望 200 initialized=true 实际 200 
+PASS 08 重复初始化 | 期望 409 ALREADY_INITIALIZED 实际 409 
+PASS 09 管理员错误密码登录 | 期望 401 INVALID_CREDENTIALS + 挑战头 实际 401 
+PASS 10 管理员登录 | 期望 200 accessToken / user 实际 200 
+PASS 11 GET /v1/me（管理员） | 期望 200 与登录 user 一致 实际 200 
+PASS 12 GET /v1/me 无令牌 | 期望 401 UNAUTHENTICATED + Bearer 实际 401 
+PASS 13 再次登录签发独立令牌 | 期望 200 且两次 accessToken 不同 实际 200 
+PASS 14 POST /v1/auth/logout | 期望 204 空正文 实际 204 
+PASS 15 登出后旧令牌访问 /v1/me | 期望 401 实际 401 
+PASS 16 另一会话令牌仍有效 | 期望 200 实际 200 
+PASS 17 注册普通账号 | 期望 201 role=customer 实际 201 {'id': 'u0002', 'username': 'lab_member', 'displayName': 'lab_member', 'role': 'customer', 'status': 'active'}
+PASS 18 重复注册 | 期望 409 USERNAME_TAKEN 实际 409 
+PASS 19 注册时夹带 role 字段 | 期望 422 INVALID_REQUEST 实际 422 
+PASS 20 用户名/密码不合规 | 期望 422 INVALID_REQUEST 实际 422 
+PASS 21 普通账号登录 | 期望 200 实际 200 
+PASS 22 普通账号读账号列表 | 期望 403 FORBIDDEN 实际 403 
+PASS 23 无令牌读账号列表 | 期望 401 UNAUTHENTICATED 实际 401 
+PASS 24 管理员读账号列表 | 期望 200 items 含两账号且 id 升序 实际 200 
+PASS 25 普通账号尝试改权限 | 期望 403 FORBIDDEN 实际 403 
+PASS 26 管理员修改自己 | 期望 403 FORBIDDEN 实际 403 
+PASS 27 修改不存在的账号 | 期望 404 NOT_FOUND 实际 404 
+PASS 28 提交不支持的角色 | 期望 422 INVALID_REQUEST 实际 422 
+PASS 29 相同角色与状态提交 | 期望 200 且原令牌保持有效 实际 200 
+PASS 30 同值提交后普通用户令牌仍有效 | 期望 200 实际 200 
+PASS 31 提升普通账号为管理员 | 期望 200 role=admin 实际 200 
+PASS 32 权限变化后旧令牌被撤销 | 期望 401 实际 401 
+PASS 33 提升后重新登录 | 期望 200 user.role=admin 实际 200 
+PASS 34 停用普通账号 | 期望 200 status=disabled 实际 200 
+PASS 35 停用账号登录 | 期望 401 INVALID_CREDENTIALS 实际 401 
+PASS 36 重新启用账号 | 期望 200 status=active 实际 200 
+PASS 37 重新启用后普通账号登录 | 期望 200 role=customer 实际 200 
+PASS 38 管理员新增 990 分记录 | 期望 201 {"id"} 实际 201 {'id': 'I0001'}
+PASS 39 管理员新增 350 分记录 | 期望 201 且 id 与上一条不同 实际 201 
+PASS 40 普通账号读列表 | 期望 200 含两条记录 实际 200 
+PASS 41 普通账号读单条 | 期望 200 value=990 实际 200 
+PASS 42 普通账号尝试修改金额 | 期望 403 FORBIDDEN 实际 403 
+PASS 43 普通账号尝试新增记录 | 期望 403 FORBIDDEN 实际 403 
+PASS 44 普通账号尝试删除记录 | 期望 403 FORBIDDEN 实际 403 
+PASS 45 被拒修改后原值仍为 990 | 期望 200 value=990 实际 200 
+PASS 46 管理员修改为 1200 | 期望 200 value=1200 实际 200 
+PASS 47 另一条记录仍为 350 | 期望 200 value=350 实际 200 
+PASS 48 管理员删除第二条 | 期望 204 空正文 实际 204 
+PASS 49 查询已删除记录 | 期望 404 NOT_FOUND 实际 404 
+PASS 50 删除后列表只剩第一条 | 期望 200 items=[第一条 1200] 实际 200 
+PASS 51 value=1000001 超上限 | 期望 422 实际 422 
+PASS 52 value=9.9 非整数 | 期望 422 实际 422 
+PASS 53 value 为字符串 | 期望 422 实际 422 
+PASS 54 value 为布尔值 | 期望 422 实际 422 
+PASS 55 缺少 value | 期望 422 实际 422 
+PASS 56 value=0 免费菜品 | 期望 201 实际 201 
+PASS 57 Content-Type 非 JSON | 期望 415 UNSUPPORTED_MEDIA_TYPE 实际 415 
+PASS 58 损坏的 JSON | 期望 400 INVALID_JSON 实际 400 
+PASS 59 JSON 出现重复字段 | 期望 400 INVALID_JSON 实际 400 
+PASS 60 未知查询参数 | 期望 422 INVALID_REQUEST 实际 422 
+PASS 61 重复 id 查询参数 | 期望 422 实际 422 
+PASS 62 空字符串 id | 期望 422 实际 422 
+PASS 63 不存在的记录 id | 期望 404 NOT_FOUND 实际 404 
+PASS 64 不支持的方法（DELETE /v1/me） | 期望 405 实际 405 
+
+合计 64/64 通过
+report -> D:\codes\wry\lab1-takeout\lab5\_selftest\selftest.html
