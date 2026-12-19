@@ -1,0 +1,13 @@
+﻿........................................................................ [ 97%]
+..                                                                       [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.10.11-final-0 _______________
+
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+campus_eats\models\cart_order.py             78      0   100%
+campus_eats\models\money.py                  21      2    90%
+campus_eats\services\order_service.py       328     58    82%
+campus_eats\services\payment_service.py     131     16    88%
+-------------------------------------------------------------
+TOTAL                                       558     76    86%

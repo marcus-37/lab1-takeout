@@ -1,0 +1,18 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "use-implicit-booleaness-not-comparison-to-zero",
+    "File": "campus_eats/services/order_service.py",
+    "Line": "140",
+    "At": "reason = \"已售罄\" if available == 0 else f\"仅剩 {available} 份\"",
+    "note": "误报：`available == 0` 语义清晰且正确，pylint 仅建议改成 `not available`，不是缺陷。"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "too-many-instance-attributes",
+    "File": "campus_eats/models/cart_order.py",
+    "Line": "104",
+    "At": "class Order:  # 22 个领域字段（状态、金额快照、各类时间戳）",
+    "note": "误报：Order 是需求 REQ-008~014/024 的领域实体，字段数量由业务决定；项目的 .pylintrc 也主动屏蔽了该检查。"
+  }
+}

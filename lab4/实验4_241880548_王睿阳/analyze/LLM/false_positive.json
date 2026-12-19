@@ -1,0 +1,10 @@
+{
+  "1": {
+    "CWE": "CWE-20",
+    "name": "unicodeDigitsBypassPriceRegex",
+    "File": "campus_eats/models/money.py",
+    "Line": "12",
+    "At": "_YUAN_RE = re.compile(r\"^\\d{1,7}(?:\\.\\d{1,2})?$\")",
+    "note": "误报：模型怀疑 \\d 会匹配全角/阿拉伯-印度数字导致绕过校验，实测 int() 同样接受这些数字，金额解析结果正确，不构成缺陷。"
+  }
+}

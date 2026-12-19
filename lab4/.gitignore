@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.coverage
+pass1.pdf
+pass2.pdf
+report.html
+build/p*.png
+build/v*.png
+build/pagemap.json
+blob_cache.json
+push_api.log
+*.zip

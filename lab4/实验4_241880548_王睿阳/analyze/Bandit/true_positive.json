@@ -1,0 +1,10 @@
+{
+  "1": {
+    "CWE": "CWE-390",
+    "name": "try_except_pass",
+    "File": "campus_eats/ui/main_window.py",
+    "Line": "88",
+    "At": "except Exception: pass  # 刷新定时器里静默吞掉 scheduler.run_due() 的异常",
+    "note": "真实问题：调度器异常被静默吞掉，超时取消等自动任务失败时无任何日志或提示，问题无法被发现。"
+  }
+}
